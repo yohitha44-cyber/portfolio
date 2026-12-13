@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yohitha P – Software Developer</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student and developer. Visitors read a short intro, browse four projects (two Streamlit apps, an ASCII art converter and an operating-systems simulator), see skills grouped by area, and find certifications, achievements and contact links. Single page, blue palette, large headline type. Also known as a developer portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#14213D; --muted:#55627D; --line:#CBD5E4;
+  --accent:#2F54EB; --accent-ink:#FFFFFF; --mark:#FFD25E;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1526; --surface:#162038; --ink:#E8EDF7; --muted:#9AA8C7; --line:#2A3757;
+    --accent:#7C9BFF; --accent-ink:#0E1526; --mark:#FFD25E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1526; --surface:#162038; --ink:#E8EDF7; --muted:#9AA8C7; --line:#2A3757;
+  --accent:#7C9BFF; --accent-ink:#0E1526; --mark:#FFD25E; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:700 20px "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{padding:44px 0 72px}
+h1{font:800 clamp(44px,10vw,104px)/0.98 "Bricolage Grotesque",sans-serif;letter-spacing:-0.03em;margin:0 0 24px;max-width:11em}
+h1 span{background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%);color:var(--ink)}
+.lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+button.btn{font:inherit;font-weight:500;line-height:1.6;cursor:pointer}
+.readme{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font:400 14.5px/1.7 "IBM Plex Mono",monospace;overflow-x:auto}
+.readme .bar{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.readme pre{margin:0;padding:16px;white-space:pre-wrap}
+.k{color:var(--accent)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(28px,5vw,40px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-0.02em;margin:0 0 32px}
+.project{display:grid;grid-template-columns:90px 1fr;gap:6px 20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}
+.year{color:var(--muted);font:400 14px "IBM Plex Mono",monospace;padding-top:6px}
+.project h3{font:700 24px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 6px}
+.project p{margin:0 0 12px;max-width:36em;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.tags li{font:400 13px "IBM Plex Mono",monospace;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.links a{margin-right:18px;font-weight:500;color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.two h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.two ul{margin:0;padding-left:20px;color:var(--muted)}
+.two li{margin-bottom:6px}
+.skills h3{font:700 18px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+.skills p{margin:0;color:var(--muted)}
+.contact p{max-width:30em;color:var(--muted);margin:0 0 24px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){
+  .project{grid-template-columns:1fr}
+  nav a{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Yohitha P</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>I build useful tools with <span>Python</span>, Java and HTML.</h1>
+      <p class="lede">I’m Yohitha, a Computer Science student who likes turning everyday problems into simple, working tools. I have hands-on experience building and deploying web apps, and I’m looking for a software developer or trainee role where I can keep learning on real projects.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+      <div class="readme" aria-label="Short bio">
+        <div class="bar">README.md</div>
+<pre><span class="k">role:</span>      B.Tech CSE student (2024–2028)
+<span class="k">college:</span>   Women’s Engineering College
+<span class="k">focus:</span>     Python, Java, HTML, AI-driven development
+<span class="k">open to:</span>   Software developer and trainee roles</pre>
+      </div>
+    </div>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <article class="project">
+        <div class="year">Streamlit</div>
+        <div>
+          <h3>Currency Converter</h3>
+          <p>Converts amounts between currencies using live exchange rates from a third-party API, with a simple interface anyone can use.</p>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>API</li><li>Git &amp; GitHub</li></ul>
+          <div class="links"><a href="https://currency-converter-5rmwdrwe6fwfgs5hrtfwnz.streamlit.app" target="_blank" rel="noopener">Live demo</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="year">Streamlit</div>
+        <div>
+          <h3>Weather Forecast App</h3>
+          <p>Shows real-time temperature, humidity and wind speed for any city. Requests fetches the live data and Pandas cleans it for display. Deployed on Streamlit Community Cloud.</p>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>Pandas</li><li>Requests</li></ul>
+          <div class="links"><a href="https://climate-app-ktcrra8nakjr2xrxawhplj.streamlit.app" target="_blank" rel="noopener">Live demo</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="year">Browser tool</div>
+        <div>
+          <h3>ASCII Art Converter</h3>
+          <p>Turns uploaded photos into ASCII text art, running entirely in the browser with no server. Adjust the output width, pick a character style (Classic, Blocks or Binary), invert brightness, zoom, and copy or download the result as a .txt file. Deployed on GitHub Pages.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li></ul>
+          <div class="links"><a href="https://yohitha44-cyber.github.io/ascii_art" target="_blank" rel="noopener">Live demo</a></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="year">Simulator</div>
+        <div>
+          <h3>Page Replacement Simulator</h3>
+          <p>An interactive tool for learning how operating systems manage memory. Step through each page request, watch hits and faults happen, and compare fault counts across algorithms. It also includes a Belady’s anomaly demo.</p>
+          <ul class="tags"><li>FIFO</li><li>LRU</li><li>Optimal</li><li>Clock</li><li>LFU</li></ul>
+          <div class="links"><a href="https://yohitha44-cyber.github.io/page-replacement/" target="_blank" rel="noopener">Live demo</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>Python, C, C++, C#, Java, PHP</p></div>
+        <div><h3>Web</h3><p>HTML, CSS, JavaScript, Tailwind CSS, Laravel</p></div>
+        <div><h3>Libraries</h3><p>Pandas, Requests, Streamlit</p></div>
+        <div><h3>Data and tools</h3><p>MySQL, Git, GitHub, VS Code, XAMPP</p></div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <h2>Credentials</h2>
+      <div class="two">
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>Effective AI Prompts, Microsoft Learning</li>
+            <li>Generative AI, SkillUp</li>
+            <li>Python, Cisco Learning</li>
+            <li>Antigravity, Analytics Vidhya</li>
+            <li>Power BI, Skill India (powered by PHN Technology)</li>
+            <li>AI Foundation Course, TCS iON Career Edge</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Achievements</h3>
+          <ul>
+            <li>1st prize, Prompt Battle, Achariya College</li>
+            <li>2nd prize, Prompt Battle, MVIT</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>B.Tech, Computer Science and Engineering</li>
+            <li>Women’s Engineering College, 2024–2028</li>
+            <li>CGPA: 7.8</li>
+            <li>Higher secondary: St Joseph of Cluny Higher Secondary School, Puducherry</li>
+            <li>12th mark: 84.333%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s connect</h2>
+      <p>I’m open to internships, trainee roles and collaborations. Email is the fastest way to reach me at <strong id="email-text">yohitha44@gmail.com</strong>. You can also call me on <a href="tel:+919840269589">9840269589</a>.</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="copy-email">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/yohitha-p-6bb558395?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Yohitha P</footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('copy-email');
+  if(!b)return;
+  var t='yohitha44@gmail.com',l=b.textContent;
+  function done(m){b.textContent=m;setTimeout(function(){b.textContent=l},2500)}
+  function pick(){
+    try{
+      var r=document.createRange();r.selectNodeContents(document.getElementById('email-text'));
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      done('Selected, tap Copy');
+    }catch(e){done('Copy it from above')}
+  }
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){done('Copied!')},pick);
+    }else{pick()}
+  });
+})();
+</script>
+</body>
+</html>
